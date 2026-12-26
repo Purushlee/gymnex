@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+:root {
+  --gnx-dark-green: #063B2E;
+  --gnx-green: #079B59;
+  --gnx-green-secondary: #16B86A;
+  --gnx-light-green: #E4F7EC;
+  --gnx-bg: #F5F7FB;
+  --gnx-card: #FFFFFF;
+  --gnx-text: #111827;
+  --gnx-muted: #6B7280;
+  --gnx-border: #E5EAF0;
+  --gnx-success: #16A34A;
+  --gnx-warning: #F59E0B;
+  --gnx-danger: #DC2626;
+  --gnx-info: #2563EB;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--gnx-bg);
+    color: var(--gnx-text);
+  }
+}
+
+@layer components {
+  /* Soft SaaS Neumorphic Card */
+  .gnx-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5EAF0;
+    border-radius: 16px;
+    box-shadow:
+      0 2px 10px rgba(6, 59, 46, 0.035),
+      0 1px 2px rgba(17, 24, 39, 0.04);
+  }
+
+  .gnx-card-hover {
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  }
+
+  .gnx-card-hover:hover {
+    box-shadow:
+      0 8px 24px rgba(6, 59, 46, 0.07),
+      0 2px 6px rgba(17, 24, 39, 0.04);
+    border-color: #D5E0EA;
+  }
+
+  .gnx-glass {
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .gnx-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 12px;
+    background-color: #079B59;
+    color: #FFFFFF;
+    font-weight: 600;
+    transition: background-color 150ms ease, box-shadow 150ms ease;
+    box-shadow: 0 2px 8px rgba(7, 155, 89, 0.22);
+  }
+
+  .gnx-btn-primary:hover:not(:disabled) {
+    background-color: #063B2E;
+  }
+
+  .gnx-btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .gnx-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    border: 1px solid #E5EAF0;
+    color: #111827;
+    font-weight: 600;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .gnx-btn-secondary:hover:not(:disabled) {
+    background-color: #F5F7FB;
+    border-color: #CFD8E3;
+  }
+
+  .gnx-input {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid #E5EAF0;
+    background-color: #FFFFFF;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: #111827;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .gnx-input:focus {
+    outline: none;
+    border-color: #079B59;
+    box-shadow: 0 0 0 3px rgba(7, 155, 89, 0.14);
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+  .gnx-card {
+    box-shadow: none !important;
+    border-color: #CBD5E1 !important;
+  }
+}
