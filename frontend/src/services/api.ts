@@ -1,4 +1,15 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api/v1';
+function normalizeApiBase(raw: string | undefined): string {
+  const trimmed = (raw || '').trim().replace(/\/+$/, '');
+  if (!trimmed) return '/api/v1';
+  if (trimmed.startsWith('/')) return trimmed;
+  const withProto =
+    trimmed.startsWith('http://') || trimmed.startsWith('https://')
+      ? trimmed
+      : `https://${trimmed}`;
+  return withProto.endsWith('/api/v1') ? withProto : `${withProto}/api/v1`;
+}
+
+const API_BASE = normalizeApiBase(import.meta.env.VITE_API_BASE_URL);
 
 const TOKEN_KEY = 'gymnex_token';
 
