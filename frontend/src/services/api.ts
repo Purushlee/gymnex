@@ -2,10 +2,20 @@ function normalizeApiBase(raw: string | undefined): string {
   const trimmed = (raw || '').trim().replace(/\/+$/, '');
   if (!trimmed) return '/api/v1';
   if (trimmed.startsWith('/')) return trimmed;
-  const withProto =
+  let withProto =
     trimmed.startsWith('http://') || trimmed.startsWith('https://')
       ? trimmed
       : `https://${trimmed}`;
+  // Render fromService host returns internal service slug without domain (e.g. "gymnex-api")
+  try {
+    const parsed = new URL(withProto);
+    if (!parsed.hostname.includes('.') && parsed.hostname !== 'localhost') {
+      parsed.hostname = `${parsed.hostname}.onrender.com`;
+      withProto = parsed.toString().replace(/\/+$/, '');
+    }
+  } catch {
+    // keep withProto as-is
+  }
   return withProto.endsWith('/api/v1') ? withProto : `${withProto}/api/v1`;
 }
 
